@@ -1,5 +1,6 @@
 Yemekhane Otomasyonu - Docker Deney Seti
 =======================================
+Bu proje, **Docker ve PHP/MySQL** ile hazırlanmış basit bir Yemekhane Otomasyonu örneğidir. Kullanıcıları yönetmek ve yemek kayıtlarını takip etmek için web arayüzü sağlar.  
 
 Klasör yapısı:
 - docker-compose.yml
