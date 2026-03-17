@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: yemekhane-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: yemekhane_db
+      MYSQL_USER: yemekhane
+      MYSQL_PASSWORD: yemekhane123
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: yemekhane-phpmyadmin
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_USER: yemekhane
+      PMA_PASSWORD: yemekhane123
+    ports:
+      - "8081:80"
+
+  web:
+    build: ./web
+    container_name: yemekhane-web
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: yemekhane_db
+      DB_USER: yemekhane
+      DB_PASS: yemekhane123
+    volumes:
+      - ./web/src:/var/www/html
+
+volumes:
+  db_data:
